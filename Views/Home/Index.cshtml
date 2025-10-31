@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+<h1>Página Inicial</h1>
+
+<div class="card-container" style="display:flex; gap:20px; flex-wrap:wrap;">
+
+    <div class="card" style="border:2px solid #007bff; padding:20px; border-radius:10px; width:200px; text-align:center; background:#f0f8ff;">
+        <h2>Boletos / Pagamentos</h2>
+        <p>Acesso aos boletos e QR Codes para pagamento</p>
+        <a asp-controller="Pagamento" asp-action="Index">Ver Boletos</a>
+    </div>
+
+    <div class="card" style="border:1px solid #ccc; padding:20px; border-radius:10px; width:200px; text-align:center;">
+        <h2>Morador</h2>
+        <p>Acesso às funcionalidades do morador</p>
+        <a asp-controller="Account" asp-action="Login">Entrar</a>
+    </div>
+
+    <div class="card" style="border:1px solid #ccc; padding:20px; border-radius:10px; width:200px; text-align:center;">
+        <h2>Síndico</h2>
+        <p>Acesso às funcionalidades do síndico</p>
+        <a asp-controller="Account" asp-action="Login">Entrar</a>
+    </div>
+
+    <div class="card" style="border:1px solid #ccc; padding:20px; border-radius:10px; width:200px; text-align:center;">
+        <h2>Gestor</h2>
+        <p>Acesso às funcionalidades do gestor</p>
+        <a asp-controller="Account" asp-action="Login">Entrar</a>
+    </div>
+
+</div>

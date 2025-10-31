@@ -1,0 +1,38 @@
+@model IEnumerable<ProjetoDoElvis.Models.Boleto>
+
+<h2>Boletos Cadastrados</h2>
+
+<a asp-action="Criar">Cadastrar Novo Boleto</a>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Código de Pagamento</th>
+            <th>Valor</th>
+            <th>Vencimento</th>
+            <th>QR Code</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var b in Model)
+        {
+            <tr>
+                <td>@b.Id</td>
+                <td>@b.CodigoPagamento</td>
+                <td>@b.Valor.ToString("C")</td>
+                <td>@b.Vencimento.ToShortDateString()</td>
+                <td>
+                    <img src="@Url.Action("GerarQRCode", "Pagamento", new { codigoPagamento = b.CodigoPagamento })" width="100" />
+                </td>
+                <td>
+                    <a asp-action="Detalhes" asp-route-id="@b.Id">Detalhes</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+<a asp-controller="Home" asp-action="Index">Voltar à Home</a>

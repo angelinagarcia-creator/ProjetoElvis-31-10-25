@@ -1,0 +1,29 @@
+@model ProjetoDoElvis.Models.Boleto
+
+<h2>Cadastrar Novo Boleto</h2>
+
+<form asp-action="CriarBoleto" method="post">
+    <div>
+        <label>Código de Pagamento:</label><br />
+        <input asp-for="CodigoPagamento" />
+        <span asp-validation-for="CodigoPagamento" style="color:red"></span>
+    </div>
+    <div>
+        <label>Valor:</label><br />
+        <input asp-for="Valor" type="number" step="0.01" />
+        <span asp-validation-for="Valor" style="color:red"></span>
+    </div>
+    <div>
+        <label>Vencimento:</label><br />
+        <input asp-for="Vencimento" type="date" />
+        <span asp-validation-for="Vencimento" style="color:red"></span>
+    </div>
+    <br />
+    <button type="submit">Salvar</button>
+</form>
+
+<a asp-action="Index">Voltar</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,18 @@
+@using Microsoft.AspNetCore.Identity
+@using ProjetoDoElvis.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+        Olá, @User.Identity.Name!
+        <button type="submit">Logout</button>
+    </form>
+}
+else
+{
+    <a asp-controller="Account" asp-action="Login">Login</a>
+    <span>|</span>
+    <a asp-controller="Account" asp-action="Register">Registrar</a>
+}

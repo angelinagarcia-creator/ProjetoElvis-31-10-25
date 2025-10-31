@@ -1,0 +1,14 @@
+@model ProjetoDoElvis.Models.Boleto
+
+<h2>Detalhes do Boleto</h2>
+
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Código de Pagamento:</strong> @Model.CodigoPagamento</p>
+<p><strong>Valor:</strong> @Model.Valor.ToString("C")</p>
+<p><strong>Vencimento:</strong> @Model.Vencimento.ToShortDateString()</p>
+
+<p><strong>QR Code:</strong></p>
+<img src="@Url.Action("GerarQRCode", "Pagamento", new { codigoPagamento = Model.CodigoPagamento })" width="150" />
+
+<br /><br />
+<a asp-action="Index">Voltar</a>
